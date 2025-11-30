@@ -1,0 +1,30 @@
+<ui:composition
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+>
+    <div class="layout-topbar">
+        <h:form id="topbarForm" style="width: 100%">
+            <p:toolbar style="border: none; background: transparent; padding: 0">
+                <p:toolbarGroup align="left">
+                    <p:commandButton
+                        icon="pi pi-bars"
+                        styleClass="ui-button-flat plain-btn"
+                        action="#{userStore.toggleSidebar}"
+                        update=":main-layout"
+                    />
+                </p:toolbarGroup>
+
+                <p:toolbarGroup align="right">
+                    <p:commandButton
+                        icon="#{userStore.themeIcon}"
+                        styleClass="ui-button-flat plain-btn"
+                        action="#{userStore.toggleDarkTheme}"
+                        update=":main-layout"
+                    />
+                </p:toolbarGroup>
+            </p:toolbar>
+        </h:form>
+    </div>
+</ui:composition>

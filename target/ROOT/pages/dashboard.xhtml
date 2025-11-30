@@ -1,0 +1,131 @@
+<ui:composition
+    template="/layout/template.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:f="http://xmlns.jcp.org/jsf/core"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+>
+    <ui:define name="content">
+        <h:form id="mainForm">
+            <div class="card p-fluid">
+                <div class="grid">
+                    <div class="col-12 md:col-4">
+                        <h5>Ввод координат</h5>
+
+                        <h6>Координата X</h6>
+                        <div class="field-checkbox">
+                            <ui:repeat value="#{[-5,-4,-3,-2,-1,0,1]}" var="xVal">
+                                <div
+                                    style="
+                                        display: inline-block;
+                                        margin-right: 1rem;
+                                        margin-bottom: 0.5rem;
+                                    "
+                                >
+                                    <p:selectBooleanCheckbox
+                                        value="#{pointStore.xValues[xVal]}"
+                                        itemLabel="X = #{xVal}"
+                                    />
+                                </div>
+                            </ui:repeat>
+                        </div>
+
+                        <div class="field mt-3">
+                            <span class="ui-float-label">
+                                <p:inputText
+                                    id="yInput"
+                                    value="#{pointStore.yStr}"
+                                    placeholder="Координата Y"
+                                />
+                                <p:outputLabel for="yInput" />
+                            </span>
+                            <small class="p-error">Допустимые значения: от -5 до 3</small>
+                        </div>
+
+                        <div class="field mt-3">
+                            <span class="ui-float-label">
+                                <p:inputText
+                                    id="rInput"
+                                    value="#{pointStore.rStr}"
+                                    placeholder="Радиус R"
+                                />
+                                <p:outputLabel for="rInput" />
+                            </span>
+                            <small class="p-error">Допустимые значения: от 1 до 4</small>
+                        </div>
+
+                        <p:commandButton
+                            value="Добавить точки"
+                            action="#{pointStore.addPointsFromForm}"
+                            update="pointsTable mainForm:messages"
+                            icon="pi pi-plus"
+                            styleClass="mt-3"
+                        />
+                    </div>
+
+                    <div class="col-12 md:col-8">
+                        <h5>График области попадания</h5>
+                        <canvas
+                            id="canvas"
+                            style="
+                                width: 100%;
+                                height: 500px;
+                                border: 1px solid var(--surface-border);
+                                background: var(--surface-ground);
+                            "
+                        >
+                        </canvas>
+                    </div>
+                </div>
+
+                <p:messages id="messages" showDetail="true" autoUpdate="false" closable="true" />
+
+                <h5 class="mt-4">История запросов</h5>
+                <p:dataTable
+                    id="pointsTable"
+                    value="#{pointStore.points}"
+                    var="p"
+                    paginator="true"
+                    rows="10"
+                    emptyMessage="Нет данных"
+                    styleClass="mt-2"
+                >
+                    <p:column headerText="X" style="width: 10%">
+                        <h:outputText value="#{p.x}" />
+                    </p:column>
+                    <p:column headerText="Y" style="width: 10%">
+                        <h:outputText value="#{p.y}" />
+                    </p:column>
+                    <p:column headerText="R" style="width: 10%">
+                        <h:outputText value="#{p.r}" />
+                    </p:column>
+                    <p:column headerText="Попадание" style="width: 20%">
+                        <span
+                            style="
+                                padding: 0.25rem 0.5rem;
+                                border-radius: 4px;
+                                background: # {
+                                    p.hit?'#c8e6c9': &quot;#ffcdd2&quot;;
+                                }
+                                color: # {
+                                    p.hit?'#2e7d32': &quot;#c62828&quot;;
+                                }
+                            "
+                        >
+                            #{p.hit ? 'Да' : 'Нет'}
+                        </span>
+                    </p:column>
+                </p:dataTable>
+            </div>
+        </h:form>
+
+        <h:form>
+            <p:remoteCommand
+                name="sendCanvasPoint"
+                action="#{pointStore.addPointFromCanvas}"
+                update=":mainForm:pointsTable :mainForm:messages"
+            />
+        </h:form>
+    </ui:define>
+</ui:composition>

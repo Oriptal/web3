@@ -1,0 +1,253 @@
+:root {
+    --bg-app: #f4f4f9;
+    --surface-card: #ffffff;
+    --surface-border: #dee2e6;
+    --text-color: #495057;
+    --primary-color: #3b82f6;
+    --menu-bg: #ffffff;
+}
+
+.layout-theme-dark {
+    --bg-app: #121212;
+    --surface-card: #1e1e1e;
+    --surface-border: #333333;
+    --text-color: #e0e0e0;
+    --primary-color: #60a5fa;
+    --menu-bg: #1e1e1e;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-app);
+}
+
+.layout-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--bg-app);
+    color: var(--text-color);
+    transition:
+        background-color 0.3s,
+        color 0.3s;
+}
+
+.layout-topbar {
+    height: 4rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background-color: var(--menu-bg);
+    border-bottom: 1px solid var(--surface-border);
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.layout-sidebar {
+    width: 250px;
+    height: auto;
+    min-height: 100px;
+
+    position: fixed;
+    top: 5.5rem;
+    left: 1.5rem;
+
+    background-color: var(--menu-bg);
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    z-index: 998;
+    padding: 0.5rem 0;
+
+    transform: translateX(0);
+    opacity: 1;
+
+    transition:
+        transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.3s ease;
+}
+
+/* Стили меню внутри */
+.layout-sidebar .ui-menu {
+    border: none !important;
+    background: transparent !important;
+    width: 100% !important;
+}
+
+/* --- СОСТОЯНИЕ: СКРЫТ --- */
+/* Этот класс вешает твой UserStore бин на layout-wrapper */
+.layout-wrapper.sidebar-inactive .layout-sidebar {
+    /* Сдвигаем влево на 150% от ширины элемента + делаем прозрачным */
+    transform: translateX(-150%);
+    opacity: 0;
+
+    /* Отключаем клики по невидимому элементу */
+    pointer-events: none;
+}
+
+/* --- CONTENT (Адаптация под анимацию) --- */
+.layout-content {
+    /* Отступ, когда сайдбар открыт */
+    margin-left: calc(250px + 3.5rem);
+
+    padding: 2rem;
+    margin-top: 4rem;
+    display: flex;
+    justify-content: center;
+
+    /* Анимация отступа должна совпадать по скорости с сайдбаром */
+    transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Когда сайдбар скрыт, контент разъезжается на всю ширину */
+.layout-wrapper.sidebar-inactive .layout-content {
+    margin-left: 0;
+}
+
+/* --- МОБИЛЬНАЯ АДАПТАЦИЯ --- */
+@media (max-width: 960px) {
+    /* На мобильных сайдбар по умолчанию скрыт за левым краем */
+    .layout-sidebar {
+        left: 1rem; /* Чуть меньше отступ */
+        transform: translateX(-150%); /* Спрятан */
+        opacity: 0;
+    }
+
+    /* Если мы убираем класс .sidebar-inactive (то есть нажали кнопку "показать") */
+    .layout-wrapper:not(.sidebar-inactive) .layout-sidebar {
+        transform: translateX(0); /* Выезжает */
+        opacity: 1;
+    }
+
+    /* Контент на мобильных всегда без отступа */
+    .layout-content {
+        margin-left: 0 !important;
+    }
+}
+
+/* --- СТИЛИ ДЛЯ ABOUT US (Карточки) --- */
+.about-container {
+    display: flex;
+    flex-direction: column; /* Вертикальный стек */
+    gap: 1.5rem; /* Расстояние между карточками */
+    width: 100%;
+    max-width: 400px; /* Ограничиваем ширину */
+}
+
+body .custom-card {
+    background: var(--surface-card);
+    color: var(--text-color);
+    border: 1px solid var(--surface-border);
+    border-radius: 12px;
+}
+
+body .custom-card .ui-card-title {
+    color: var(--text-color);
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+}
+
+.social-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+body .social-btn.ui-button {
+    width: 3rem !important;
+    height: 3rem !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    background: transparent;
+    border: 1px solid var(--surface-border);
+    color: var(--text-color);
+    box-shadow: none !important;
+}
+
+body .social-btn.ui-button .ui-icon {
+    position: static !important;
+    margin: 0 !important;
+    left: auto !important;
+    top: auto !important;
+    font-size: 1.5rem !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+body .social-btn.ui-button .ui-button-text {
+    display: none !important;
+}
+
+body .social-btn.telegram {
+    color: #0088cc;
+}
+body .social-btn.telegram:hover {
+    background: rgba(0, 136, 204, 0.1) !important;
+}
+
+body .social-btn.github:hover {
+    background: rgba(128, 128, 128, 0.1) !important;
+}
+.layout-theme-dark body .social-btn.github {
+    color: #ffffff;
+}
+
+/* --- FIX ДЛЯ PRIMEFACES MENU --- */
+
+/* 1. Сбрасываем фон всей обертки меню */
+body .layout-sidebar .ui-menu,
+body .layout-sidebar .ui-menu .ui-menu-list {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+/* 2. ИСПРАВЛЕНИЕ ЗАГОЛОВКА "Навигация" (белый прямоугольник) */
+body .layout-sidebar .ui-menu .ui-submenu-header {
+    background: transparent !important; /* Убираем белый фон */
+    border: none !important; /* Убираем границы */
+    color: var(--primary-color) !important; /* Красим текст в синий (или var(--text-color)) */
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    padding: 1rem 1.5rem 0.5rem 1.5rem !important; /* Настраиваем отступы */
+    border-radius: 0 !important;
+    margin: 0 !important;
+}
+
+/* 3. Исправление пунктов меню (самих ссылок) */
+body .layout-sidebar .ui-menu .ui-menuitem-link {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 8px !important; /* Скругленные пункты при наведении */
+    margin: 0.2rem 1rem !important; /* Отступы по бокам, чтобы не прилипало */
+    width: auto !important;
+    transition: background-color 0.2s;
+}
+
+/* Текст и иконки внутри пунктов */
+body .layout-sidebar .ui-menu .ui-menuitem-link .ui-menuitem-text,
+body .layout-sidebar .ui-menu .ui-menuitem-link .ui-icon {
+    color: var(--text-color) !important; /* Динамический цвет (черный/белый) */
+}
+
+/* Эффект при наведении (Hover) */
+body .layout-sidebar .ui-menu .ui-menuitem-link:hover {
+    background-color: rgba(128, 128, 128, 0.1) !important; /* Легкая подсветка */
+    box-shadow: none !important;
+}
+
+/* Убираем лишние тени от PrimeFaces, если они есть */
+body .layout-sidebar .ui-menu .ui-menuitem {
+    border: none !important;
+}
