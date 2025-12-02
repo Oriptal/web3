@@ -1,131 +1,194 @@
 <ui:composition
     template="/layout/template.xhtml"
     xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
     xmlns:h="http://xmlns.jcp.org/jsf/html"
     xmlns:f="http://xmlns.jcp.org/jsf/core"
     xmlns:p="http://primefaces.org/ui"
-    xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
 >
     <ui:define name="content">
-        <h:form id="mainForm">
-            <div class="card p-fluid">
-                <div class="grid">
-                    <div class="col-12 md:col-4">
-                        <h5>Ввод координат</h5>
+        <p:growl id="growl" showDetail="true" life="4000" />
 
-                        <h6>Координата X</h6>
-                        <div class="field-checkbox">
-                            <ui:repeat value="#{[-5,-4,-3,-2,-1,0,1]}" var="xVal">
-                                <div
-                                    style="
-                                        display: inline-block;
-                                        margin-right: 1rem;
-                                        margin-bottom: 0.5rem;
-                                    "
-                                >
-                                    <p:selectBooleanCheckbox
-                                        value="#{pointStore.xValues[xVal]}"
-                                        itemLabel="X = #{xVal}"
-                                    />
-                                </div>
-                            </ui:repeat>
-                        </div>
-
-                        <div class="field mt-3">
-                            <span class="ui-float-label">
-                                <p:inputText
-                                    id="yInput"
-                                    value="#{pointStore.yStr}"
-                                    placeholder="Координата Y"
-                                />
-                                <p:outputLabel for="yInput" />
-                            </span>
-                            <small class="p-error">Допустимые значения: от -5 до 3</small>
-                        </div>
-
-                        <div class="field mt-3">
-                            <span class="ui-float-label">
-                                <p:inputText
-                                    id="rInput"
-                                    value="#{pointStore.rStr}"
-                                    placeholder="Радиус R"
-                                />
-                                <p:outputLabel for="rInput" />
-                            </span>
-                            <small class="p-error">Допустимые значения: от 1 до 4</small>
-                        </div>
-
-                        <p:commandButton
-                            value="Добавить точки"
-                            action="#{pointStore.addPointsFromForm}"
-                            update="pointsTable mainForm:messages"
-                            icon="pi pi-plus"
-                            styleClass="mt-3"
+        <div
+            class="dashboard-container"
+            style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center"
+        >
+            <div style="flex: 1; min-width: 400px; max-width: 600px">
+                <p:card styleClass="custom-card" style="margin-bottom: 2rem">
+                    <f:facet name="title">
+                        <i
+                            class="pi pi-chart-scatter"
+                            style="margin-right: 0.5rem; color: var(--primary-color)"
                         />
-                    </div>
+                        Graph
+                    </f:facet>
 
-                    <div class="col-12 md:col-8">
-                        <h5>График области попадания</h5>
+                    <div style="display: flex; justify-content: center">
                         <canvas
                             id="canvas"
-                            style="
-                                width: 100%;
-                                height: 500px;
-                                border: 1px solid var(--surface-border);
-                                background: var(--surface-ground);
-                            "
-                        >
-                        </canvas>
+                            style="width: 100%; height: auto; border-radius: 8px; cursor: crosshair"
+                        ></canvas>
                     </div>
-                </div>
+                </p:card>
 
-                <p:messages id="messages" showDetail="true" autoUpdate="false" closable="true" />
+                <p:card styleClass="custom-card">
+                    <f:facet name="title">
+                        <i
+                            class="pi pi-sliders-h"
+                            style="margin-right: 0.5rem; color: var(--primary-color)"
+                        />
+                        Coordinates
+                    </f:facet>
 
-                <h5 class="mt-4">История запросов</h5>
-                <p:dataTable
-                    id="pointsTable"
-                    value="#{pointStore.points}"
-                    var="p"
-                    paginator="true"
-                    rows="10"
-                    emptyMessage="Нет данных"
-                    styleClass="mt-2"
-                >
-                    <p:column headerText="X" style="width: 10%">
-                        <h:outputText value="#{p.x}" />
-                    </p:column>
-                    <p:column headerText="Y" style="width: 10%">
-                        <h:outputText value="#{p.y}" />
-                    </p:column>
-                    <p:column headerText="R" style="width: 10%">
-                        <h:outputText value="#{p.r}" />
-                    </p:column>
-                    <p:column headerText="Попадание" style="width: 20%">
-                        <span
-                            style="
-                                padding: 0.25rem 0.5rem;
-                                border-radius: 4px;
-                                background: # {
-                                    p.hit?'#c8e6c9': &quot;#ffcdd2&quot;;
-                                }
-                                color: # {
-                                    p.hit?'#2e7d32': &quot;#c62828&quot;;
-                                }
-                            "
+                    <h:form id="coordinatesForm">
+                        <div class="field">
+                            <label style="font-weight: bold; display: block; margin-bottom: 0.5rem"
+                                >Select X:</label
+                            >
+
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
+                                <ui:repeat value="#{pointStore.availableXs}" var="xVal">
+                                    <div
+                                        class="checkbox-card"
+                                        onclick="
+                                            if (!$(event.target).closest('.ui-chkbox').length) {
+                                                $(this).find('.ui-chkbox-box').click();
+                                            }
+                                        "
+                                    >
+                                        <h:outputText value="#{xVal}" />
+
+                                        <p:selectBooleanCheckbox
+                                            value="#{pointStore.xValues[xVal]}"
+                                        >
+                                            <p:ajax process="@this" />
+                                        </p:selectBooleanCheckbox>
+                                    </div>
+                                </ui:repeat>
+                            </div>
+                        </div>
+
+                        <div class="field" style="margin-top: 1.5rem">
+                            <label style="font-weight: bold">Y (-5 ... 3):</label>
+                            <p:inputText
+                                id="y-input"
+                                value="#{pointStore.yStr}"
+                                style="width: 100%"
+                                placeholder="Enter Y"
+                            >
+                            </p:inputText>
+                        </div>
+
+                        <div class="field" style="margin-top: 1.5rem">
+                            <label style="font-weight: bold">R (1 ... 4):</label>
+                            <p:inputText
+                                id="r-input"
+                                value="#{pointStore.rStr}"
+                                style="width: 100%"
+                                placeholder="Enter R"
+                            >
+                                <p:ajax event="keyup" oncomplete="redrawGraph()" />
+                            </p:inputText>
+                        </div>
+                        <div
+                            style="margin-top: 2rem; display: flex; justify-content: space-between"
                         >
-                            #{p.hit ? 'Да' : 'Нет'}
-                        </span>
-                    </p:column>
-                </p:dataTable>
+                            <p:commandButton
+                                value="Check"
+                                action="#{pointStore.addPointsFromForm}"
+                                update="@form :resultsTable :growl :graphData"
+                                oncomplete="redrawGraph()"
+                                icon="pi pi-check"
+                                styleClass="rounded-button"
+                            />
+                        </div>
+                    </h:form>
+                </p:card>
             </div>
-        </h:form>
+
+            <div style="flex: 1; min-width: 350px">
+                <p:card styleClass="custom-card" style="height: 100%">
+                    <f:facet name="title">
+                        <i
+                            class="pi pi-history"
+                            style="margin-right: 0.5rem; color: var(--primary-color)"
+                        />
+                        History
+                    </f:facet>
+
+                    <p:dataTable
+                        id="resultsTable"
+                        var="point"
+                        value="#{pointStore.points}"
+                        paginator="true"
+                        rows="10"
+                        paginatorPosition="bottom"
+                        emptyMessage="No points yet."
+                        styleClass="ui-datatable-striped"
+                    >
+                        <p:column headerText="X" style="text-align: center"
+                            ><h:outputText value="#{point.x}"
+                        /></p:column>
+                        <p:column headerText="Y" style="text-align: center"
+                            ><h:outputText value="#{point.y}"
+                        /></p:column>
+                        <p:column headerText="R" style="text-align: center"
+                            ><h:outputText value="#{point.r}"
+                        /></p:column>
+                        <p:column headerText="Result" style="text-align: center">
+                            <h:outputText
+                                value="#{point.hit ? 'HIT' : 'MISS'}"
+                                style="
+                                    color: # {
+                                        point.hit?'#22c55e': &quot;#ef4444&quot;;
+                                    }
+                                    font-weight: bold;
+                                "
+                            />
+                        </p:column>
+                    </p:dataTable>
+                </p:card>
+            </div>
+        </div>
 
         <h:form>
             <p:remoteCommand
-                name="sendCanvasPoint"
+                name="sendClick"
                 action="#{pointStore.addPointFromCanvas}"
-                update=":mainForm:pointsTable :mainForm:messages"
+                update=":coordinatesForm :resultsTable :growl :graphData"
+                oncomplete="redrawGraph()"
             />
         </h:form>
+
+        <h:panelGroup id="graphData">
+            <script>
+                window.serverPoints = [
+                    <ui:repeat value="#{pointStore.points}" var="p" varStatus="loop">
+                        { x: #{p.x}, y: #{p.y}, r: #{p.r}, hit: #{p.hit} }#{!loop.last ? ',' : ''}
+                    </ui:repeat>
+                ];
+            </script>
+        </h:panelGroup>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                setTimeout(redrawGraph, 100);
+            });
+        </script>
+
+        <h:outputScript library="js" name="canvas.js" target="head" />
+
+        <script>
+            function initGraph() {
+                if (typeof window.redrawGraph === "function") {
+                    window.redrawGraph();
+                } else {
+                    console.warn("redrawGraph is not ready yet, retrying...");
+                    setTimeout(initGraph, 100);
+                }
+            }
+
+            window.addEventListener("load", initGraph);
+        </script>
     </ui:define>
 </ui:composition>

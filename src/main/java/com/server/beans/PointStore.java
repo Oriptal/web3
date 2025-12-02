@@ -1,6 +1,7 @@
 package com.server.beans;
 
 import java.io.Serializable;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -44,6 +45,7 @@ public class PointStore implements Serializable {
     private List<PointEntity> points;
 
     private Map<Integer, Boolean> xValues = new HashMap<>();
+    private List<Integer> availableXs;
 
     @PostConstruct
     public void init() {
@@ -58,6 +60,11 @@ public class PointStore implements Serializable {
         for (int i = -5; i <= 1; i++) {
             xValues.put(i, false);
         }
+        availableXs = Arrays.asList(-5, -4, -3, -2, -1, 0, 1);
+    }
+
+    public List<Integer> getAvailableXs() {
+        return availableXs;
     }
 
     public Map<Integer, Boolean> getxValues() {
@@ -90,12 +97,12 @@ public class PointStore implements Serializable {
             return false;
         }
 
-        if (x <= 0 && y <= 0) {
-            return x >= -r && y >= -r / 2.0;
+        if (x <= 0 && y >= 0) {
+            return x * x + y * y <= (r * r) / 4.0;
         }
 
         if (x <= 0 && y <= 0) {
-            return x * x + y * y <= (r * r) / 4.0;
+            return x >= -r && y >= -r / 2.0;
         }
 
         if (x >= 0 && y <= 0) {
@@ -133,16 +140,10 @@ public class PointStore implements Serializable {
         }
 
         Double currentR = safeParseDouble(this.rStr);
-        if (currentR == null || currentR <= 0) {
+        if (currentR == null || currentR < 1.0 || currentR > 4.0) {
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_WARN, "Внимание",
                             "Введите корректное значение R перед кликом по графику"));
-            return;
-        }
-
-        if (clickY < -3 || clickY > 3 || currentR > 5) {
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Ошибка", "Координаты вне допустимого диапазона"));
             return;
         }
 
@@ -203,5 +204,7 @@ public class PointStore implements Serializable {
         for (int i = -5; i <= 1; i++) {
             xValues.put(i, false);
         }
+
+        yStr = "";
     }
 }

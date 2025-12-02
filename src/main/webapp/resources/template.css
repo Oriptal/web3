@@ -212,3 +212,312 @@ body .layout-sidebar .ui-menu .ui-menuitem-link:hover {
 body .layout-sidebar .ui-menu .ui-menuitem {
     border: none !important;
 }
+
+/* --- СТИЛИЗАЦИЯ ФОРМЫ (Inputs & Buttons) --- */
+
+/* 1. Делаем инпуты и кнопки ОДИНАКОВЫМИ по форме */
+body .ui-inputfield,
+body .ui-button {
+    border-radius: 6px !important; /* Единый радиус скругления */
+    height: 2.5rem; /* Единая высота */
+    box-sizing: border-box; /* Чтобы padding не ломал размер */
+}
+
+/* Убираем класс .rounded-button для обычных кнопок формы,
+   чтобы они были прямоугольными со скругленными углами, как инпуты.
+   Оставляем круглыми только иконки в соцсетях. */
+
+/* Инпуты в фокусе */
+body .ui-inputfield:focus {
+    box-shadow: 0 0 0 2px var(--primary-color) !important; /* Красивая подсветка */
+    border-color: var(--primary-color) !important;
+}
+
+/* --- СТИЛИЗАЦИЯ CHECKBOX (X Selection) --- */
+
+/* Контейнер для чекбоксов (плитка) */
+.checkbox-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    background: transparent;
+    border: 1px solid var(--surface-border);
+    border-radius: 6px; /* Такой же радиус как у инпутов */
+    padding: 0.5rem 0.8rem;
+
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none; /* Чтобы текст не выделялся при клике */
+}
+
+/* Эффект при наведении */
+.checkbox-card:hover {
+    border-color: var(--primary-color);
+    background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* Когда чекбокс внутри выбран (PrimeFaces добавляет класс ui-state-active) */
+/* Мы используем хитрый селектор: если внутри есть активный чекбокс, красим рамку */
+.checkbox-card:has(.ui-chkbox-box.ui-state-active) {
+    border-color: var(--primary-color);
+    background-color: rgba(59, 130, 246, 0.1);
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Корректировка самого квадратика PrimeFaces */
+body .ui-chkbox .ui-chkbox-box {
+    border-radius: 4px !important;
+    width: 1.2rem !important;
+    height: 1.2rem !important;
+}
+/* Цвет галочки */
+body .ui-chkbox .ui-chkbox-box.ui-state-active {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+/* --- СТИЛИЗАЦИЯ ТАБЛИЦЫ (Modern DataTable) --- */
+
+/* Убираем внешнюю рамку таблицы */
+body .ui-datatable {
+    border: none !important;
+}
+
+/* Заголовки колонок */
+body .ui-datatable thead th {
+    background: transparent !important; /* Прозрачный фон заголовка */
+    border: none !important;
+    border-bottom: 2px solid var(--surface-border) !important; /* Только нижняя черта */
+    color: var(--text-color) !important;
+    padding: 1rem !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* Ячейки тела таблицы */
+body .ui-datatable tbody td {
+    border: none !important;
+    border-bottom: 1px solid var(--surface-border) !important; /* Тонкая линия между строками */
+    padding: 1rem !important; /* Больше воздуха */
+    color: var(--text-color) !important;
+}
+
+/* Чередование цветов строк (Зебра) */
+/* Используем rgba, чтобы работало и на белом, и на темном фоне */
+body .ui-datatable-striped tbody tr:nth-child(even) {
+    background: rgba(128, 128, 128, 0.03) !important;
+}
+body .ui-datatable-striped tbody tr:nth-child(odd) {
+    background: transparent !important;
+}
+
+/* Ховер эффект на строки */
+body .ui-datatable tbody tr:hover {
+    background: rgba(59, 130, 246, 0.05) !important; /* Легкий синий оттенок */
+    cursor: default;
+}
+
+/* Пейджинатор (страницы снизу) */
+body .ui-paginator {
+    background: transparent !important;
+    border: none !important;
+    padding-top: 1rem !important;
+}
+body .ui-paginator .ui-paginator-page.ui-state-active {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: #fff !important;
+    border-radius: 6px !important;
+}
+
+/* --- СТИЛИЗАЦИЯ ФОРМЫ (Inputs & Buttons) --- */
+
+/* 1. Делаем инпуты и кнопки ОДИНАКОВЫМИ по форме */
+body .ui-inputfield,
+body .ui-button {
+    border-radius: 6px !important; /* Единый радиус скругления */
+    height: 2.5rem; /* Единая высота */
+    box-sizing: border-box; /* Чтобы padding не ломал размер */
+}
+
+/* Убираем класс .rounded-button для обычных кнопок формы,
+   чтобы они были прямоугольными со скругленными углами, как инпуты.
+   Оставляем круглыми только иконки в соцсетях. */
+
+/* Инпуты в фокусе */
+body .ui-inputfield:focus {
+    box-shadow: 0 0 0 2px var(--primary-color) !important; /* Красивая подсветка */
+    border-color: var(--primary-color) !important;
+}
+
+/* --- СТИЛИЗАЦИЯ CHECKBOX (X Selection) --- */
+
+/* Контейнер для чекбоксов (плитка) */
+.checkbox-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    background: transparent;
+    border: 1px solid var(--surface-border);
+    border-radius: 6px; /* Такой же радиус как у инпутов */
+    padding: 0.5rem 0.8rem;
+
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none; /* Чтобы текст не выделялся при клике */
+}
+
+/* Эффект при наведении */
+.checkbox-card:hover {
+    border-color: var(--primary-color);
+    background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* Когда чекбокс внутри выбран (PrimeFaces добавляет класс ui-state-active) */
+/* Мы используем хитрый селектор: если внутри есть активный чекбокс, красим рамку */
+.checkbox-card:has(.ui-chkbox-box.ui-state-active) {
+    border-color: var(--primary-color);
+    background-color: rgba(59, 130, 246, 0.1);
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Корректировка самого квадратика PrimeFaces */
+body .ui-chkbox .ui-chkbox-box {
+    border-radius: 4px !important;
+    width: 1.2rem !important;
+    height: 1.2rem !important;
+}
+/* Цвет галочки */
+body .ui-chkbox .ui-chkbox-box.ui-state-active {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+/* --- СТИЛИЗАЦИЯ ТАБЛИЦЫ (Modern DataTable) --- */
+
+/* Убираем внешнюю рамку таблицы */
+body .ui-datatable {
+    border: none !important;
+}
+
+/* Заголовки колонок */
+body .ui-datatable thead th {
+    background: transparent !important; /* Прозрачный фон заголовка */
+    border: none !important;
+    border-bottom: 2px solid var(--surface-border) !important; /* Только нижняя черта */
+    color: var(--text-color) !important;
+    padding: 1rem !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* Ячейки тела таблицы */
+body .ui-datatable tbody td {
+    border: none !important;
+    border-bottom: 1px solid var(--surface-border) !important; /* Тонкая линия между строками */
+    padding: 1rem !important; /* Больше воздуха */
+    color: var(--text-color) !important;
+}
+
+/* Чередование цветов строк (Зебра) */
+/* Используем rgba, чтобы работало и на белом, и на темном фоне */
+body .ui-datatable-striped tbody tr:nth-child(even) {
+    background: rgba(128, 128, 128, 0.03) !important;
+}
+body .ui-datatable-striped tbody tr:nth-child(odd) {
+    background: transparent !important;
+}
+
+/* Ховер эффект на строки */
+body .ui-datatable tbody tr:hover {
+    background: rgba(59, 130, 246, 0.05) !important; /* Легкий синий оттенок */
+    cursor: default;
+}
+
+/* Пейджинатор (страницы снизу) */
+body .ui-paginator {
+    background: transparent !important;
+    border: none !important;
+    padding-top: 1rem !important;
+}
+body .ui-paginator .ui-paginator-page.ui-state-active {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: #fff !important;
+    border-radius: 6px !important;
+}
+
+/* --- FIX ЦВЕТОВ ФОРМЫ (INPUTS & CHECKBOXES) --- */
+
+/* 1. Поля ввода (InputText) */
+/* Используем селектор через body, чтобы перебить стиль PrimeFaces */
+body .layout-wrapper .ui-inputfield {
+    background-color: var(--surface-card) !important; /* Белый в светлой, Темный в темной */
+    color: var(--text-color) !important;
+    border: 1px solid var(--surface-border) !important;
+    transition:
+        background-color 0.3s,
+        color 0.3s,
+        border-color 0.3s;
+}
+
+/* Инпут в фокусе */
+body .layout-wrapper .ui-inputfield:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important; /* Легкое свечение */
+}
+
+/* Цвет плейсхолдера (подсказки внутри инпута) */
+body .layout-wrapper .ui-inputfield::placeholder {
+    color: var(--text-color);
+    opacity: 0.6;
+}
+
+/* 2. Квадратик Чекбокса (Пустой) */
+body .layout-wrapper .ui-chkbox .ui-chkbox-box {
+    background-color: var(--surface-card) !important; /* Фон квадратика */
+    border: 1px solid var(--surface-border) !important;
+    color: var(--text-color) !important; /* Цвет галочки (если вдруг она есть) */
+}
+
+/* 3. Квадратик Чекбокса (Активный/Нажатый) */
+body .layout-wrapper .ui-chkbox .ui-chkbox-box.ui-state-active {
+    background-color: var(--primary-color) !important; /* Синий фон */
+    border-color: var(--primary-color) !important;
+    color: #ffffff !important; /* Белая галочка */
+}
+
+/* 4. Квадратик Чекбокса (В фокусе) */
+body .layout-wrapper .ui-chkbox .ui-chkbox-box:focus {
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* 5. Исправление текста рядом с чекбоксом (если он есть) */
+body .layout-wrapper .ui-chkbox-label {
+    color: var(--text-color) !important;
+}
+
+/* 6. Исправление выпадающих списков (на всякий случай, если будут) */
+body .ui-selectonemenu {
+    background-color: var(--surface-card) !important;
+    border: 1px solid var(--surface-border) !important;
+}
+body .ui-selectonemenu .ui-selectonemenu-label {
+    color: var(--text-color) !important;
+}
+body .ui-selectonemenu-panel .ui-selectonemenu-list {
+    background-color: var(--surface-card) !important;
+}
+body .ui-selectonemenu-panel .ui-selectonemenu-item {
+    color: var(--text-color) !important;
+}

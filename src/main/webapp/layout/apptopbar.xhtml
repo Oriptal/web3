@@ -22,6 +22,7 @@
                         styleClass="ui-button-flat plain-btn"
                         action="#{userStore.toggleDarkTheme}"
                         update=":main-layout"
+                        oncomplete="window.redrawGraph()"
                     />
                 </p:toolbarGroup>
             </p:toolbar>
